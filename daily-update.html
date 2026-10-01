@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>LearnSphere - Daily Teaching Update</title>
+
+    <link rel="stylesheet" href="daily-update.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+
+<body>
+
+
+<div class="layout">
+
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="side-logo">
+
+            <div class="sun">☀</div>
+
+            <div>
+                <h1>LearnSphere</h1>
+                <p>Structured learning system</p>
+            </div>
+
+        </div>
+
+
+        <nav class="sidebar-nav">
+
+            <a href="dashboard.html">
+                <i class="fa-solid fa-house"></i>
+                Dashboard
+            </a>
+
+            <a href="student.html">
+                <i class="fa-solid fa-users"></i>
+                Students
+            </a>
+
+            <a href="daily-update.html" class="active">
+                <i class="fa-regular fa-pen-to-square"></i>
+                Daily Teaching Update
+            </a>
+
+            <a href="#">
+                <i class="fa-solid fa-chart-line"></i>
+                Reports
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <p>Better Learning</p>
+            <p>Brighter Futures</p>
+
+            <span>〰〰〰 🌿</span>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN -->
+
+    <main class="main-content">
+
+
+        <!-- TOP BAR -->
+
+        <header class="topbar">
+
+            <div></div>
+
+            <div class="user-area">
+
+                <i class="fa-solid fa-bell"></i>
+
+                <i class="fa-solid fa-user"></i>
+
+                <div>
+                    <strong>Username</strong>
+                    <small>Volunteer</small>
+                </div>
+
+                <i class="fa-solid fa-chevron-down"></i>
+
+            </div>
+
+        </header>
+
+
+        <!-- PAGE -->
+
+        <section class="content">
+
+
+            <div class="page-heading">
+
+                <div>
+
+                    <div class="breadcrumb">
+
+                        <a href="dashboard.html">
+                            <i class="fa-solid fa-house"></i>
+                        </a>
+
+                        <span>/ Students</span>
+
+                    </div>
+
+                    <h1>Daily Teaching Update</h1>
+
+                    <p>
+                        Record today's teaching session and student progress.
+                    </p>
+
+                </div>
+
+
+                <button class="save-button">
+                    <i class="fa-solid fa-floppy-disk"></i>
+                    SAVE
+                </button>
+
+            </div>
+
+
+            <!-- FORM -->
+
+            <div class="form-container">
+
+
+                <!-- STUDENT / SUBJECT / DATE -->
+
+                <div class="form-row">
+
+
+                    <div class="form-group">
+
+                        <label>
+                            <i class="fa-solid fa-user"></i>
+                            Student
+                        </label>
+
+                        <select>
+
+                            <option>
+                                Select Student
+                            </option>
+
+                            <option>
+                                Rahul Kumar
+                            </option>
+
+                            <option>
+                                Anjali Singh
+                            </option>
+
+                            <option>
+                                Aman Sharma
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            <i class="fa-solid fa-book"></i>
+                            Subject
+                        </label>
+
+                        <select>
+
+                            <option>
+                                Select Subject
+                            </option>
+
+                            <option>
+                                Mathematics
+                            </option>
+
+                            <option>
+                                Science
+                            </option>
+
+                            <option>
+                                English
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            <i class="fa-regular fa-calendar"></i>
+                            Date
+                        </label>
+
+                        <input
+                            type="date"
+                            value="2026-10-01">
+
+                    </div>
+
+
+                </div>
+
+
+                <!-- TOPIC -->
+
+                <div class="form-section topic">
+
+                    <label>
+                        <i class="fa-regular fa-file-lines"></i>
+                        Topic Taught
+                    </label>
+
+                    <input
+                        type="text"
+                        placeholder="Entire topic taught...">
+
+                </div>
+
+
+                <!-- SYLLABUS -->
+
+                <div class="progress-section syllabus">
+
+                    <div class="progress-title">
+
+                        <label>
+                            <i class="fa-solid fa-chart-column"></i>
+                            Syllabus Progress
+                        </label>
+
+                        <span>0%</span>
+
+                    </div>
+
+                    <div class="progress-bar">
+
+                        <div></div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- UNDERSTANDING -->
+
+                <div class="progress-section understanding">
+
+                    <div class="progress-title">
+
+                        <label>
+                            <i class="fa-solid fa-lightbulb"></i>
+                            Student Understanding
+                        </label>
+
+                        <span>0%</span>
+
+                    </div>
+
+                    <div class="progress-bar">
+
+                        <div></div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- HOMEWORK -->
+
+                <div class="form-section homework">
+
+                    <label>
+                        <i class="fa-solid fa-circle-check"></i>
+                        Homework
+                    </label>
+
+                    <input
+                        type="text"
+                        placeholder="Entire homework details...">
+
+                </div>
+
+
+                <!-- NOTES -->
+
+                <div class="form-section notes">
+
+                    <label>
+                        <i class="fa-regular fa-file-lines"></i>
+                        Volunteer Notes
+                    </label>
+
+                    <input
+                        type="text"
+                        placeholder="Add additional notes...">
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

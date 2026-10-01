@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LearnSphere - Dashboard</title>
+
+    <link rel="stylesheet" href="dashboard.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+
+<body>
+
+<div class="layout">
+
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar">
+
+        <div class="side-logo">
+
+            <div class="sun">☀</div>
+
+            <div>
+                <h1>LearnSphere</h1>
+                <p>Structured learning system</p>
+            </div>
+
+        </div>
+
+
+        <nav class="sidebar-nav">
+
+            <a href="dashboard.html" class="active">
+                <i class="fa-solid fa-house"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="student.html">
+                <i class="fa-solid fa-users"></i>
+                <span>Students</span>
+            </a>
+
+            <a href="daily-update.html">
+                <i class="fa-regular fa-pen-to-square"></i>
+                <span>Daily Teaching Update</span>
+            </a>
+
+            <a href="#">
+                <i class="fa-solid fa-chart-line"></i>
+                <span>Reports</span>
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+            <p>Better Learning</p>
+            <p>Brighter Futures</p>
+
+            <span>〰〰〰 🌿</span>
+        </div>
+
+    </aside>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="main-content">
+
+
+        <!-- TOP BAR -->
+
+        <header class="topbar">
+
+            <div></div>
+
+            <div class="user-area">
+
+                <i class="fa-solid fa-bell"></i>
+
+                <i class="fa-solid fa-user"></i>
+
+                <div>
+                    <strong>Username</strong>
+                    <small>Volunteer</small>
+                </div>
+
+                <i class="fa-solid fa-chevron-down"></i>
+
+            </div>
+
+        </header>
+
+
+        <!-- PAGE CONTENT -->
+
+        <section class="content">
+
+            <h1>Good Morning!</h1>
+
+            <p class="subtitle">
+                Here's what's happening with your students today
+            </p>
+
+
+            <!-- STAT CARDS -->
+
+            <div class="stats">
+
+
+                <div class="stat-card green">
+
+                    <i class="fa-solid fa-user"></i>
+
+                    <div>
+                        <p>Total Students</p>
+                        <strong>42</strong>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card blue">
+
+                    <i class="fa-solid fa-book-open"></i>
+
+                    <div>
+                        <p>Subjects</p>
+                        <strong>8</strong>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card green">
+
+                    <i class="fa-solid fa-shield"></i>
+
+                    <div>
+                        <p>Lessons Completed</p>
+                        <strong>126</strong>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card red">
+
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+
+                    <div>
+                        <p>Attention needed</p>
+                        <strong>7</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- TODAY'S TEACHING -->
+
+            <section class="panel teaching">
+
+                <h2>
+                    <i class="fa-regular fa-calendar-days"></i>
+                    Today's Teaching
+                </h2>
+
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Student</th>
+                            <th>Grade</th>
+                            <th>Subject</th>
+                            <th>Topic</th>
+                            <th>Status</th>
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        <tr>
+                            <td>Rahul Kumar</td>
+                            <td>7th</td>
+                            <td>Mathematics</td>
+                            <td>Fractions</td>
+                            <td class="completed">Completed</td>
+                        </tr>
+
+                        <tr>
+                            <td>Anjali Sharma</td>
+                            <td>5th</td>
+                            <td>Science</td>
+                            <td>Plants</td>
+                            <td class="progress">In Progress</td>
+                        </tr>
+
+                        <tr>
+                            <td>Aman Sharma</td>
+                            <td>9th</td>
+                            <td>English</td>
+                            <td>Grammar</td>
+                            <td class="pending">Pending</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </section>
+
+
+            <!-- CLASS PROGRESS -->
+
+            <section class="panel progress-panel">
+
+                <h2>
+                    <i class="fa-solid fa-chart-column"></i>
+                    Class Progress
+                </h2>
+
+
+                <div class="progress-row">
+
+                    <span>
+                        <i class="fa-solid fa-calculator"></i>
+                        Mathematics
+                    </span>
+
+                    <div class="bar">
+                        <div class="fill math"></div>
+                    </div>
+
+                    <strong>80%</strong>
+
+                </div>
+
+
+                <div class="progress-row">
+
+                    <span>
+                        <i class="fa-solid fa-flask"></i>
+                        Science
+                    </span>
+
+                    <div class="bar">
+                        <div class="fill science"></div>
+                    </div>
+
+                    <strong>60%</strong>
+
+                </div>
+
+
+                <div class="progress-row">
+
+                    <span>
+                        English
+                    </span>
+
+                    <div class="bar">
+                        <div class="fill english"></div>
+                    </div>
+
+                    <strong>70%</strong>
+
+                </div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>
