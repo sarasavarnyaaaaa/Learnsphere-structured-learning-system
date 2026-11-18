@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LearnSphere – Savera Community Initiative | Educate. Empower. Together.</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="landing-page">
+  <!-- Subtle organic background gradient swoosh -->
+  <div class="landing-bg-shape"></div>
+
+  <!-- Top Header Navigation -->
+  <header class="landing-header">
+    <div class="landing-logo">
+      <div class="sun-icon">
+        <i class="fa-solid fa-sun"></i>
+      </div>
+      <div class="brand-text">
+        <h1>LEARNSPHERE</h1>
+        <div class="tagline">EDUCATE .EMPOWER.TOGETHER</div>
+      </div>
+    </div>
+    <nav class="landing-nav">
+      <a href="#about" id="nav-about-link">About</a>
+      <a href="#mission" id="nav-mission-link">Our Mission</a>
+      <a href="#impact" id="nav-impact-link">Impact</a>
+      <button class="btn btn-secondary btn-pill" id="nav-volunteer-login-btn">
+        <i class="fa-solid fa-user-lock"></i> Volunteer Login
+      </button>
+    </nav>
+  </header>
+
+  <!-- Main Hero & Login Grid -->
+  <main class="landing-main">
+    <!-- Left Hero Section -->
+    <section class="hero-content">
+      <span class="hero-subhead">SAVERA COMMUNITY</span>
+      <h2 class="hero-title">LEARNSPHERE</h2>
+      <p class="hero-description">
+        A platform to organise, track and empower the learning journey of every Savera student.
+      </p>
+
+      <!-- 4 Feature Badges -->
+      <div class="feature-icons-grid">
+        <div class="feature-item">
+          <div class="feature-icon-circle green">
+            <i class="fa-solid fa-book-open"></i>
+          </div>
+          <span class="feature-label">Track Progress</span>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon-circle orange">
+            <i class="fa-solid fa-users"></i>
+          </div>
+          <span class="feature-label">Coordinate Volunteers</span>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon-circle blue">
+            <i class="fa-solid fa-chart-column"></i>
+          </div>
+          <span class="feature-label">Monitor Learning</span>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon-circle pink">
+            <i class="fa-solid fa-heart"></i>
+          </div>
+          <span class="feature-label">Create Impact</span>
+        </div>
+      </div>
+
+      <!-- Hero Classroom Image with Handwritten Script Callout -->
+      <div class="hero-image-container">
+        <img src="assets/images/hero-classroom.jpg" alt="Savera volunteer tutoring children" onerror="this.src='https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=800&q=80'">
+        <div class="hero-script-callout">
+          Better<br>
+          <em>Learning</em><br>
+          Brighter<br>
+          <em>Futures</em>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Login Card -->
+    <section class="login-card-wrapper">
+      <div class="login-card">
+        <div class="login-card-header">
+          <h2>Welcome Back!</h2>
+          <p>login to continue to the learnsphere</p>
+        </div>
+
+        <!-- Role Toggle Tabs -->
+        <div class="login-tabs">
+          <button type="button" class="login-tab-btn active" id="tab-volunteer" data-role="volunteer">
+            Volunteer Login
+          </button>
+          <button type="button" class="login-tab-btn" id="tab-admin" data-role="admin">
+            Admin Login
+          </button>
+        </div>
+
+        <!-- Login Form -->
+        <form id="login-form" class="login-form" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="login-email" id="label-email">Email / Volunteer ID</label>
+            <div class="input-with-icon">
+              <i class="fa-regular fa-envelope"></i>
+              <input type="text" id="login-email" class="form-input" placeholder="Enter your email or volunteer ID" required autocomplete="username">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="login-password">Password</label>
+            <div class="input-with-icon">
+              <i class="fa-solid fa-lock"></i>
+              <input type="password" id="login-password" class="form-input" placeholder="Enter your password" required autocomplete="current-password">
+              <i class="fa-regular fa-eye action-icon" id="toggle-password" title="Show/Hide password"></i>
+            </div>
+          </div>
+
+          <div class="login-extra-row">
+            <label class="checkbox-label">
+              <input type="checkbox" id="remember-me">
+              <span>Remember Me</span>
+            </label>
+            <a href="#" id="link-forgot-password">Forgot Password?</a>
+          </div>
+
+          <button type="submit" class="btn btn-login-submit" id="btn-submit-login">
+            LOGIN
+          </button>
+
+          <div class="login-divider">
+            <span>or</span>
+          </div>
+
+          <button type="button" class="btn-google-login" id="btn-google-login">
+            <svg width="18" height="18" viewBox="0 0 24 24">
+              <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+              <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+              <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+              <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+            </svg>
+            <span>Login with Google</span>
+          </button>
+        </form>
+
+        <!-- Demo Quick-Fill Credentials Helper -->
+        <div class="demo-credentials-box">
+          <div class="demo-title">
+            <span><i class="fa-solid fa-key"></i> Demo Credentials</span>
+            <span class="badge badge-sage">Instant Access</span>
+          </div>
+          <div class="demo-cred-row">
+            <div>
+              <strong>Volunteer:</strong> priya@learnsphere.com
+            </div>
+            <button type="button" class="quick-fill-btn" id="btn-autofill-volunteer">Fill</button>
+          </div>
+          <div class="demo-cred-row">
+            <div>
+              <strong>Admin:</strong> admin@learnsphere.com
+            </div>
+            <button type="button" class="quick-fill-btn" id="btn-autofill-admin">Fill</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Forgot Password Modal -->
+  <div class="modal-backdrop" id="modal-forgot-password">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3 class="modal-title">Reset Password</h3>
+        <button class="modal-close" id="btn-close-forgot">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="margin-bottom: 16px; font-size: 0.88rem;">
+          Enter your registered Savera email or Volunteer ID below to receive password reset instructions.
+        </p>
+        <div class="form-group">
+          <label class="form-label" for="reset-email">Email or Volunteer ID</label>
+          <input type="email" id="reset-email" class="form-input" placeholder="e.g. priya@learnsphere.com">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" id="btn-cancel-reset">Cancel</button>
+        <button class="btn btn-primary" id="btn-send-reset">Send Reset Link</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Informational Modal for About / Mission / Impact -->
+  <div class="modal-backdrop" id="modal-info">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3 class="modal-title" id="info-modal-title">Savera Community Initiative</h3>
+        <button class="modal-close" id="btn-close-info">&times;</button>
+      </div>
+      <div class="modal-body" id="info-modal-body" style="font-size: 0.9rem; line-height: 1.6;">
+        <!-- Injected via JS -->
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-primary" id="btn-ok-info">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="js/api.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/navigation.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      let currentRole = 'volunteer';
+      const tabVolunteer = document.getElementById('tab-volunteer');
+      const tabAdmin = document.getElementById('tab-admin');
+      const emailInput = document.getElementById('login-email');
+      const passwordInput = document.getElementById('login-password');
+      const togglePassword = document.getElementById('toggle-password');
+      const loginForm = document.getElementById('login-form');
+      const rememberMe = document.getElementById('remember-me');
+      const autofillVolunteer = document.getElementById('btn-autofill-volunteer');
+      const autofillAdmin = document.getElementById('btn-autofill-admin');
+      const googleBtn = document.getElementById('btn-google-login');
+
+      // Check remembered email
+      const remembered = localStorage.getItem('learnsphere_remembered_email');
+      if (remembered) {
+        emailInput.value = remembered;
+        rememberMe.checked = true;
+      }
+
+      function setRole(role) {
+        currentRole = role;
+        if (role === 'volunteer') {
+          tabVolunteer.classList.add('active');
+          tabAdmin.classList.remove('active');
+          document.getElementById('label-email').textContent = 'Email / Volunteer ID';
+          emailInput.placeholder = 'Enter your email or volunteer ID (e.g. priya@learnsphere.com)';
+        } else {
+          tabAdmin.classList.add('active');
+          tabVolunteer.classList.remove('active');
+          document.getElementById('label-email').textContent = 'Administrator Email';
+          emailInput.placeholder = 'Enter admin email (e.g. admin@learnsphere.com)';
+        }
+      }
+
+      tabVolunteer.addEventListener('click', () => setRole('volunteer'));
+      tabAdmin.addEventListener('click', () => setRole('admin'));
+
+      // Toggle Password Visibility
+      togglePassword.addEventListener('click', () => {
+        if (passwordInput.type === 'password') {
+          passwordInput.type = 'text';
+          togglePassword.classList.replace('fa-eye', 'fa-eye-slash');
+        } else {
+          passwordInput.type = 'password';
+          togglePassword.classList.replace('fa-eye-slash', 'fa-eye');
+        }
+      });
+
+      // Quick Autofill buttons
+      autofillVolunteer.addEventListener('click', () => {
+        setRole('volunteer');
+        emailInput.value = 'priya@learnsphere.com';
+        passwordInput.value = 'priya123';
+        showToast('Volunteer credentials loaded!', 'info', 2000);
+      });
+
+      autofillAdmin.addEventListener('click', () => {
+        setRole('admin');
+        emailInput.value = 'admin@learnsphere.com';
+        passwordInput.value = 'admin123';
+        showToast('Admin credentials loaded!', 'info', 2000);
+      });
+
+      // Top nav quick login button
+      document.getElementById('nav-volunteer-login-btn').addEventListener('click', () => {
+        setRole('volunteer');
+        emailInput.focus();
+      });
+
+      // Login Form Submit
+      loginForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = emailInput.value.trim();
+        const password = passwordInput.value;
+
+        if (!email || !password) {
+          showToast('Please enter both your email and password.', 'warning');
+          return;
+        }
+
+        const submitBtn = document.getElementById('btn-submit-login');
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Authenticating...';
+        }
+
+        try {
+          const res = await Auth.login(email, password, currentRole);
+          if (res.success) {
+            if (rememberMe.checked) {
+              localStorage.setItem('learnsphere_remembered_email', email);
+            } else {
+              localStorage.removeItem('learnsphere_remembered_email');
+            }
+
+            showToast(`Welcome back, ${res.user.name}! Redirecting...`, 'success', 2000);
+            setTimeout(() => {
+              if (res.user.role === 'admin') {
+                window.location.href = 'admin-dashboard.html';
+              } else {
+                window.location.href = 'volunteer-dashboard.html';
+              }
+            }, 600);
+          } else {
+            showToast(res.message, 'error', 4000);
+          }
+        } finally {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = 'LOGIN';
+          }
+        }
+      });
+
+      // Google Login Demo
+      googleBtn.addEventListener('click', () => {
+        showToast('Google OAuth simulated: Signing in as Priya Sharma...', 'info');
+        setTimeout(() => {
+          Auth.setSession(DEMO_USERS.volunteer);
+          window.location.href = 'volunteer-dashboard.html';
+        }, 800);
+      });
+
+      // Forgot Password Modal
+      const forgotModal = document.getElementById('modal-forgot-password');
+      document.getElementById('link-forgot-password').addEventListener('click', (e) => {
+        e.preventDefault();
+        forgotModal.classList.add('active');
+        document.getElementById('reset-email').value = emailInput.value || '';
+      });
+
+      const closeForgot = () => forgotModal.classList.remove('active');
+      document.getElementById('btn-close-forgot').addEventListener('click', closeForgot);
+      document.getElementById('btn-cancel-reset').addEventListener('click', closeForgot);
+      document.getElementById('btn-send-reset').addEventListener('click', () => {
+        const val = document.getElementById('reset-email').value.trim();
+        if (!val) {
+          showToast('Please enter your email or ID.', 'warning');
+          return;
+        }
+        closeForgot();
+        showToast(`Password reset link sent to ${val}! Check your inbox.`, 'success', 4000);
+      });
+
+      // Info modals for About / Our Mission / Impact
+      const infoModal = document.getElementById('modal-info');
+      const infoTitle = document.getElementById('info-modal-title');
+      const infoBody = document.getElementById('info-modal-body');
+      const closeInfo = () => infoModal.classList.remove('active');
+
+      document.getElementById('btn-close-info').addEventListener('click', closeInfo);
+      document.getElementById('btn-ok-info').addEventListener('click', closeInfo);
+
+      document.getElementById('nav-about-link').addEventListener('click', (e) => {
+        e.preventDefault();
+        infoTitle.textContent = 'About LearnSphere';
+        infoBody.innerHTML = `
+          <p><strong>LearnSphere</strong> is an open community educational platform created for the <strong>Savera Community Initiative</strong>.</p>
+          <p style="margin-top: 10px;">Our mission is to ensure every underprivileged student in Grades 1 to 12 receives high-quality individualized mentoring, structured syllabus tracking, and consistent remedial support from passionate collegiate volunteers.</p>
+        `;
+        infoModal.classList.add('active');
+      });
+
+      document.getElementById('nav-mission-link').addEventListener('click', (e) => {
+        e.preventDefault();
+        infoTitle.textContent = 'Our Mission – Educate. Empower. Together.';
+        infoBody.innerHTML = `
+          <p>At Savera Community Initiative, we bridge the educational divide through collegiate mentorship. By linking passionate college volunteers with children in Grades 1–12, we build solid foundational competencies in Mathematics, Science, and Languages.</p>
+          <ul style="margin: 12px 0 0 20px;">
+            <li>Zero financial burden on student families.</li>
+            <li>Daily handover notes between rotating volunteer mentors.</li>
+            <li>Real-time diagnostic alerts for struggling learners.</li>
+          </ul>
+        `;
+        infoModal.classList.add('active');
+      });
+
+      document.getElementById('nav-impact-link').addEventListener('click', (e) => {
+        e.preventDefault();
+        infoTitle.textContent = 'Community Impact (2024–25 Term)';
+        infoBody.innerHTML = `
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px;">
+            <div style="background: #EBF7F2; padding: 12px; border-radius: 8px; text-align: center;">
+              <h3 style="color: #064B38; font-size: 1.6rem;">64</h3>
+              <p style="font-size: 0.8rem;">Active Learners Enrolled</p>
+            </div>
+            <div style="background: #EBF7F2; padding: 12px; border-radius: 8px; text-align: center;">
+              <h3 style="color: #064B38; font-size: 1.6rem;">412</h3>
+              <p style="font-size: 0.8rem;">Teaching Sessions Completed</p>
+            </div>
+          </div>
+          <p style="margin-top: 14px;">Over 92% continuous attendance and +8.2% average syllabus pace improvement across all 3 community learning centers.</p>
+        `;
+        infoModal.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>

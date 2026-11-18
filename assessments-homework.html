@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Academic Assessments & Homework Tracker | LearnSphere</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Shared Sidebar -->
+    <aside class="sidebar">
+      <div>
+        <a href="index.html" class="sidebar-brand">
+          <div class="sun-icon">
+            <i class="fa-solid fa-sun"></i>
+          </div>
+          <div>
+            <div class="brand-title">LearnSphere</div>
+            <div class="brand-sub">Savera Community Initiative</div>
+          </div>
+        </a>
+
+        <div class="sidebar-section-title">MAIN CURRICULUM</div>
+        <ul class="sidebar-nav">
+          <li class="nav-item">
+            <a href="admin-dashboard.html" class="nav-link">
+              <i class="fa-solid fa-chart-pie"></i>
+              <span>Administrator Dashboard</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="volunteer-dashboard.html" class="nav-link">
+              <i class="fa-solid fa-table-cells-large"></i>
+              <span>Volunteer Dashboard</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="student-management.html" class="nav-link">
+              <i class="fa-solid fa-graduation-cap"></i>
+              <span>Student Management</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="student-profile.html" class="nav-link">
+              <i class="fa-solid fa-user-graduate"></i>
+              <span>Student Profile & Progress</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="daily-teaching-update.html" class="nav-link">
+              <i class="fa-solid fa-calendar-check"></i>
+              <span>Daily Teaching Update</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="assessments-homework.html" class="nav-link active">
+              <i class="fa-solid fa-file-lines"></i>
+              <span>Assessments & Homework</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-footer">
+        <div>
+          <div class="role-switcher-title">
+            <span>Demo Perspective</span>
+            <span>Quick Switch</span>
+          </div>
+          <div class="role-switcher-box">
+            <button type="button" class="role-switch-btn active" id="quick-switch-volunteer">Volunteer</button>
+            <button type="button" class="role-switch-btn" id="quick-switch-admin">Admin</button>
+          </div>
+        </div>
+        <div class="sidebar-org-tag">
+          Savera Community Club • Free Education for Grades 1–12
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-wrapper">
+      <!-- Top Header -->
+      <header class="top-header">
+        <div class="header-left-badge">
+          <button class="mobile-menu-toggle" aria-label="Toggle Navigation Menu">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+
+        <div class="header-user-profile" id="header-user-profile">
+          <div class="user-info-text">
+            <div class="user-name-title" id="header-user-name">Volunteer: Priya Sharma</div>
+            <div class="user-sub-title" id="header-user-sub">Department of Mathematics</div>
+          </div>
+          <div class="user-avatar-circle" id="header-user-avatar">PS</div>
+          <i class="fa-solid fa-chevron-down" style="font-size: 0.75rem; color: var(--text-muted);"></i>
+
+          <!-- Dropdown Menu -->
+          <div class="user-dropdown-menu" id="user-dropdown-menu">
+            <a href="assessments-homework.html" class="dropdown-item">
+              <i class="fa-solid fa-file-lines"></i> Assessments & Homework
+            </a>
+            <a href="#" class="dropdown-item" id="btn-header-reset-data">
+              <i class="fa-solid fa-rotate-left"></i> Reset Demo Data
+            </a>
+            <hr style="border: none; border-top: 1px solid var(--border-subtle); margin: 4px 0;">
+            <a href="#" class="dropdown-item text-danger" id="btn-header-logout">
+              <i class="fa-solid fa-arrow-right-from-bracket"></i> Logout
+            </a>
+          </div>
+        </div>
+      </header>
+
+      <!-- Page Body -->
+      <main class="page-body">
+        <!-- Page Title & Top Actions -->
+        <div class="page-header-row">
+          <div class="page-title-group">
+            <div style="font-size: 0.76rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 4px;">
+              SAVERA ACADEMIC OPERATIONS &bull;
+            </div>
+            <h1>Academic Assessments &amp; Homework Tracker</h1>
+            <p>
+              Record unit tests, quizzes, and track daily homework completion for the Savera students for their progress.
+            </p>
+          </div>
+
+          <div class="page-actions-group">
+            <button class="btn btn-outline" id="btn-open-assign-hw">
+              <i class="fa-solid fa-bars-staggered"></i> + Assign Homework
+            </button>
+            <button class="btn btn-primary" id="btn-open-record-assessment">
+              <i class="fa-solid fa-circle-plus"></i> + Record Assessment
+            </button>
+          </div>
+        </div>
+
+        <!-- 3 KPI Statistics Cards -->
+        <section class="kpi-grid" style="grid-template-columns: repeat(3, 1fr);">
+          <div class="kpi-card">
+            <div class="kpi-header">
+              <span class="kpi-label">CUMULATIVE EVALUATED</span>
+              <i class="fa-solid fa-shield-halved kpi-icon"></i>
+            </div>
+            <div class="kpi-value">
+              142 <span style="font-size: 0.82rem; font-weight: 600; color: var(--secondary-green);">+18 this session</span>
+            </div>
+            <div class="kpi-subtext">
+              Total Tests Graded<br>
+              <span style="font-size: 0.72rem; color: var(--text-muted);">Target: 150 by term-end &bull; <strong>94.6% achieved</strong></span>
+            </div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-header">
+              <span class="kpi-label">BENCHMARK PROGRESS</span>
+              <i class="fa-solid fa-chart-line kpi-icon"></i>
+            </div>
+            <div class="kpi-value">
+              81.4% <span style="font-size: 0.82rem; font-weight: 600; color: var(--secondary-green);">+3.8% MoM</span>
+            </div>
+            <div class="kpi-subtext">
+              Average Diagnostic Score<br>
+              <span style="font-size: 0.72rem; color: var(--text-muted);">Center Threshold: 70% &bull; <strong style="color: var(--secondary-green);">Outperforming</strong></span>
+            </div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-header">
+              <span class="kpi-label">WEEKLY ADHERENCE</span>
+              <i class="fa-regular fa-circle-check kpi-icon"></i>
+            </div>
+            <div class="kpi-value">
+              88% <span style="font-size: 0.82rem; font-weight: 600; color: var(--secondary-green);">High compliance</span>
+            </div>
+            <div class="kpi-subtext">
+              Submission Rate This Week<br>
+              <span style="font-size: 0.72rem; color: var(--text-muted);">Active Volunteers: 14 Reviewers &bull; <strong style="color: var(--warning-text);">3 tasks overdue</strong></span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Two Tabs Header -->
+        <div class="tabs-navigation-header">
+          <button type="button" class="tab-nav-btn active" id="tab-btn-assessments">
+            <i class="fa-regular fa-clipboard"></i>
+            <span>Assessment Records &amp; Score Logger</span>
+            <span class="tab-count-pill" id="badge-assessments-count">142</span>
+          </button>
+          <button type="button" class="tab-nav-btn" id="tab-btn-homework">
+            <i class="fa-solid fa-book-bookmark"></i>
+            <span>Homework Board &amp; Status</span>
+            <span class="tab-count-pill" id="badge-homework-count">24</span>
+          </button>
+        </div>
+
+        <!-- TAB 1: Assessment Records & Score Logger -->
+        <div class="tab-panel active" id="panel-assessments">
+          <!-- Filters & Export -->
+          <div class="table-filter-bar">
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span style="font-size: 0.72rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">FILTER STUDENT</span>
+              <select id="filter-assessment-student" class="filter-select">
+                <option value="all">All Students</option>
+                <!-- Populated dynamically -->
+              </select>
+            </div>
+
+            <select id="filter-assessment-subject" class="filter-select">
+              <option value="all">All Academic Subjects</option>
+              <option value="Mathematics">Mathematics</option>
+              <option value="Science">General Science / Physics</option>
+              <option value="English">English Grammar / Literature</option>
+            </select>
+
+            <select id="filter-assessment-type" class="filter-select">
+              <option value="all">All Types</option>
+              <option value="Mid-Term">Mid-Term Paper</option>
+              <option value="Unit Mastery">Unit Mastery Test</option>
+              <option value="Weekly Quiz">Weekly Quiz</option>
+              <option value="Diagnostic">Diagnostic Unit</option>
+            </select>
+
+            <div style="margin-left: auto; display: flex; align-items: center; gap: 14px;">
+              <button class="btn btn-outline btn-sm" id="btn-export-assessments-csv">
+                <i class="fa-solid fa-download"></i> Export CSV
+              </button>
+              <span style="font-size: 0.76rem; color: var(--text-muted);" id="assessment-entries-count">Showing 4 recorded entries</span>
+            </div>
+          </div>
+
+          <!-- Assessments Data Table -->
+          <div class="data-table-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>DATE &amp; DETAILS</th>
+                  <th>STUDENT &amp; COHORT</th>
+                  <th>SUBJECT &amp; ASSESSMENT</th>
+                  <th>SCORE / TOTAL</th>
+                  <th>PERCENTAGE</th>
+                  <th>EVALUATOR</th>
+                  <th>HANDOVER REMARKS</th>
+                </tr>
+              </thead>
+              <tbody id="assessments-table-tbody">
+                <!-- Dynamically populated via js/assessments.js -->
+              </tbody>
+            </table>
+
+            <!-- Legend & Pagination Footer -->
+            <div class="table-pagination-row">
+              <div style="display: flex; align-items: center; gap: 16px; font-size: 0.75rem;">
+                <span style="font-weight: 700; color: var(--text-muted);">Score Thresholds:</span>
+                <span style="display: flex; align-items: center; gap: 5px;">
+                  <span class="badge-dot dot-success"></span> 75%+ Mastery
+                </span>
+                <span style="display: flex; align-items: center; gap: 5px;">
+                  <span class="badge-dot dot-warning"></span> 50–74% Developing
+                </span>
+                <span style="display: flex; align-items: center; gap: 5px;">
+                  <span class="badge-dot dot-danger"></span> &lt;50% Flagged Remedial
+                </span>
+              </div>
+
+              <div class="pagination-controls">
+                <span>Page 1 of 6</span>
+                <button class="page-num-btn">&lt;</button>
+                <button class="page-num-btn">&gt;</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: Homework Board & Status -->
+        <div class="tab-panel" id="panel-homework">
+          <div class="table-filter-bar">
+            <select id="filter-hw-status" class="filter-select">
+              <option value="all">All Statuses</option>
+              <option value="Pending">Pending</option>
+              <option value="Due Tomorrow">Due Tomorrow</option>
+              <option value="Completed">Completed / Graded</option>
+            </select>
+            <select id="filter-hw-subject" class="filter-select">
+              <option value="all">All Subjects</option>
+              <option value="Mathematics">Mathematics</option>
+              <option value="Science">Science</option>
+              <option value="English">English</option>
+            </select>
+          </div>
+
+          <div class="hw-board-grid" id="homework-board-cards">
+            <!-- Dynamically populated via js/assessments.js -->
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal: Assign Homework -->
+  <div class="modal-backdrop" id="modal-assign-homework">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3 class="modal-title">Assign Homework Task</h3>
+        <button class="modal-close" id="btn-close-assign-hw">&times;</button>
+      </div>
+      <form id="form-assign-homework">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label" for="hw-student-select">Student *</label>
+            <select id="hw-student-select" class="form-select" required>
+              <!-- Injected dynamically -->
+            </select>
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+            <div class="form-group">
+              <label class="form-label" for="hw-subject">Subject *</label>
+              <select id="hw-subject" class="form-select">
+                <option value="Mathematics">Mathematics</option>
+                <option value="Science">Science</option>
+                <option value="English">English</option>
+                <option value="Social Studies">Social Studies</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="hw-due-date">Submission Due Date *</label>
+              <input type="text" id="hw-due-date" class="form-input" required value="Oct 28, 2024 • 4:00 PM">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="hw-title">Homework Title *</label>
+            <input type="text" id="hw-title" class="form-input" required placeholder="e.g. Maths Exercise 5.2 (Fractions)">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="hw-details">Task Instructions / Textbook Questions</label>
+            <textarea id="hw-details" class="form-textarea" placeholder="Detail page number, problem set or worksheet..."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" id="btn-cancel-assign-hw">Cancel</button>
+          <button type="submit" class="btn btn-primary">Assign Homework</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Record Assessment -->
+  <div class="modal-backdrop" id="modal-record-assessment">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3 class="modal-title">Record Student Assessment</h3>
+        <button class="modal-close" id="btn-close-assessment">&times;</button>
+      </div>
+      <form id="form-record-assessment">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label" for="record-student-select">Student *</label>
+            <select id="record-student-select" class="form-select" required>
+              <!-- Injected dynamically -->
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="record-ass-title">Assessment Title *</label>
+            <input type="text" id="record-ass-title" class="form-input" required placeholder="e.g. Mid-Term Paper 1">
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+            <div class="form-group">
+              <label class="form-label" for="record-ass-subject">Subject</label>
+              <select id="record-ass-subject" class="form-select">
+                <option value="Mathematics">Mathematics</option>
+                <option value="General Science">General Science</option>
+                <option value="Physics">Physics</option>
+                <option value="English Grammar">English Grammar</option>
+                <option value="Social Studies">Social Studies</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="record-ass-topic">Topic Tested</label>
+              <input type="text" id="record-ass-topic" class="form-input" placeholder="e.g. Algebraic Equations & Factors">
+            </div>
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+            <div class="form-group">
+              <label class="form-label" for="record-ass-score">Score Obtained *</label>
+              <input type="number" id="record-ass-score" class="form-input" min="0" required placeholder="42">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="record-ass-total">Total Marks *</label>
+              <input type="number" id="record-ass-total" class="form-input" min="1" value="50" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="record-ass-remarks">Evaluator Handover Remarks</label>
+            <textarea id="record-ass-remarks" class="form-textarea" placeholder="Provide feedback and mention topics to revise..."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" id="btn-cancel-record-ass">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Assessment</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="js/api.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/assessments.js"></script>
+</body>
+</html>

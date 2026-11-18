@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administrator Dashboard – Academic Operations | LearnSphere</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Shared Sidebar -->
+    <aside class="sidebar">
+      <div>
+        <a href="index.html" class="sidebar-brand">
+          <div class="sun-icon">
+            <i class="fa-solid fa-sun"></i>
+          </div>
+          <div>
+            <div class="brand-title">LearnSphere</div>
+            <div class="brand-sub">Savera Community Initiative</div>
+          </div>
+        </a>
+
+        <div class="sidebar-section-title">MAIN CURRICULUM</div>
+        <ul class="sidebar-nav">
+          <li class="nav-item">
+            <a href="admin-dashboard.html" class="nav-link active">
+              <i class="fa-solid fa-chart-pie"></i>
+              <span>Administrator Dashboard</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="volunteer-dashboard.html" class="nav-link">
+              <i class="fa-solid fa-table-cells-large"></i>
+              <span>Volunteer Dashboard</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="student-management.html" class="nav-link">
+              <i class="fa-solid fa-graduation-cap"></i>
+              <span>Student Management</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="student-profile.html" class="nav-link">
+              <i class="fa-solid fa-user-graduate"></i>
+              <span>Student Profile & Progress</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="daily-teaching-update.html" class="nav-link">
+              <i class="fa-solid fa-calendar-check"></i>
+              <span>Daily Teaching Update</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="assessments-homework.html" class="nav-link">
+              <i class="fa-solid fa-file-lines"></i>
+              <span>Assessments & Homework</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-footer">
+        <div>
+          <div class="role-switcher-title">
+            <span>Demo Perspective</span>
+            <span>Quick Switch</span>
+          </div>
+          <div class="role-switcher-box">
+            <button type="button" class="role-switch-btn" id="quick-switch-volunteer">Volunteer</button>
+            <button type="button" class="role-switch-btn active" id="quick-switch-admin">Admin</button>
+          </div>
+        </div>
+        <div class="sidebar-org-tag">
+          Savera Community Club • Free Education for Grades 1–12
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-wrapper">
+      <!-- Top Header -->
+      <header class="top-header">
+        <div class="header-left-badge">
+          <button class="mobile-menu-toggle" aria-label="Toggle Navigation Menu">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+
+        <div class="header-user-profile" id="header-user-profile">
+          <div class="user-info-text">
+            <div class="user-name-title" id="header-user-name">Admin: Operations Lead</div>
+            <div class="user-sub-title" id="header-user-sub">Academic Governance</div>
+          </div>
+          <div class="user-avatar-circle" id="header-user-avatar">AD</div>
+          <i class="fa-solid fa-chevron-down" style="font-size: 0.75rem; color: var(--text-muted);"></i>
+
+          <!-- Dropdown Menu -->
+          <div class="user-dropdown-menu" id="user-dropdown-menu">
+            <a href="admin-dashboard.html" class="dropdown-item">
+              <i class="fa-solid fa-chart-pie"></i> Admin Operations
+            </a>
+            <a href="volunteer-dashboard.html" class="dropdown-item">
+              <i class="fa-solid fa-user"></i> Switch to Volunteer
+            </a>
+            <a href="#" class="dropdown-item" id="btn-header-reset-data">
+              <i class="fa-solid fa-rotate-left"></i> Reset Demo Data
+            </a>
+            <hr style="border: none; border-top: 1px solid var(--border-subtle); margin: 4px 0;">
+            <a href="#" class="dropdown-item text-danger" id="btn-header-logout">
+              <i class="fa-solid fa-arrow-right-from-bracket"></i> Logout
+            </a>
+          </div>
+        </div>
+      </header>
+
+      <!-- Page Body -->
+      <main class="page-body">
+        <!-- Page Title & Primary Actions -->
+        <div class="page-header-row">
+          <div class="page-title-group">
+            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
+              <span class="badge badge-primary">OPERATIONAL HUB</span>
+              <span style="font-size: 0.8rem; color: var(--text-muted); font-weight: 500;">Savera Initiative • Campus Centre</span>
+            </div>
+            <h1>Academic Operations</h1>
+            <p id="admin-operations-subtitle">
+              Academic Year 2024–25 • 64 Active Learners • 28 Volunteer Mentors • Daily Session Sync: Active
+            </p>
+          </div>
+
+          <div class="page-actions-group">
+            <button class="btn btn-primary" id="btn-enroll-student-modal">
+              <i class="fa-solid fa-user-plus"></i> Enroll Student
+            </button>
+            <button class="btn btn-outline" id="btn-register-mentor-modal">
+              <i class="fa-solid fa-chalkboard-user"></i> Register Mentor
+            </button>
+          </div>
+        </div>
+
+        <!-- Five Statistics Cards -->
+        <section class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-header">
+              <span class="kpi-label">ENROLLED STUDENTS</span>
+              <i class="fa-solid fa-graduation-cap kpi-icon"></i>
+            </div>
+            <div class="kpi-value" id="kpi-enrolled-count">64</div>
+            <div class="kpi-subtext">
+              Grades 1–12 community<br>
+              <span style="color: var(--secondary-green); font-weight: 600;">100% active roster</span> • 3 centers
+            </div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-header">
+              <span class="kpi-label">COLLEGIATE MENTORS</span>
+              <i class="fa-solid fa-users kpi-icon"></i>
+            </div>
+            <div class="kpi-value" id="kpi-mentors-count">28</div>
+            <div class="kpi-subtext">
+              Ratio: 1 : 2.3 students<br>
+              <span style="color: var(--primary-dark); font-weight: 600;">• High mentor engagement</span>
+            </div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-header">
+              <span class="kpi-label">SESSIONS COMPLETED</span>
+              <i class="fa-solid fa-calendar-check kpi-icon"></i>
+            </div>
+            <div class="kpi-value" id="kpi-sessions-count">412</div>
+            <div class="kpi-subtext">
+              Current Term Totals<br>
+              <span style="color: var(--secondary-green); font-weight: 600;">+18 this week</span> • 94% attendance
+            </div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-header">
+              <span class="kpi-label">AVG SYLLABUS PACE</span>
+              <i class="fa-solid fa-chart-line kpi-icon"></i>
+            </div>
+            <div class="kpi-value" id="kpi-pace-value">67.4%</div>
+            <div class="kpi-subtext">
+              +8.2% vs previous term
+              <div class="kpi-progress">
+                <div class="kpi-progress-bar" id="kpi-pace-bar" style="width: 67.4%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="kpi-card urgent">
+            <div class="kpi-header">
+              <span class="kpi-label">URGENT ATTENTION</span>
+              <i class="fa-solid fa-triangle-exclamation kpi-icon" style="color: var(--danger-badge);"></i>
+            </div>
+            <div class="kpi-value" id="kpi-urgent-count">5 <span style="font-size: 1.1rem; font-weight: 500;">Learners</span></div>
+            <div class="kpi-subtext">
+              <span style="color: var(--danger-text); font-weight: 600;">Scores below 45% threshold</span><br>
+              1 Mentor Gap • Remedial queued
+            </div>
+          </div>
+        </section>
+
+        <!-- Two Column Main Grid -->
+        <div class="dashboard-grid-2col">
+          <!-- Left Column -->
+          <div style="display: flex; flex-direction: column; gap: 24px;">
+            <!-- Academic Watchlist & Remedial Pipeline -->
+            <div class="dashboard-card">
+              <div class="card-title-row">
+                <div class="card-title-group">
+                  <div style="display: flex; align-items: center; gap: 10px;">
+                    <h2>Academic Watchlist & Remedial Pipeline</h2>
+                    <span class="badge badge-danger" id="badge-at-risk-count">5 Students At-Risk</span>
+                  </div>
+                  <p>Real-time diagnostic based on daily quizzes and syllabus milestone tracker.</p>
+                </div>
+              </div>
+
+              <div class="student-watch-list" id="watchlist-container">
+                <!-- Amit Patel -->
+                <div class="watch-item">
+                  <div class="watch-student-meta">
+                    <div class="watch-avatar" style="background-color: #F8E7BE; color: #7B4E00;">AP</div>
+                    <div class="watch-info">
+                      <h4>Amit Patel <span class="grade-tag">Grade 9</span></h4>
+                      <p>
+                        <span class="badge badge-warning" style="font-size: 0.72rem; padding: 2px 7px;">Needs Attention (41%)</span>
+                        <span style="margin-left: 6px;">Struggling with Trigonometric Ratios • Missed 2 consecutive classes</span>
+                      </p>
+                    </div>
+                  </div>
+                  <div class="watch-mentor-info">
+                    <span>Mentor</span>
+                    <strong>Vikram Malhotra</strong>
+                  </div>
+                  <div class="watch-actions">
+                    <button class="btn btn-secondary btn-sm btn-schedule-remedial" data-id="SAV-2024-088" data-name="Amit Patel">
+                      Schedule Remedial
+                    </button>
+                    <a href="student-profile.html?id=SAV-2024-088" class="btn btn-outline btn-sm" title="View Profile">
+                      <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                  </div>
+                </div>
+
+                <!-- Sunita Kumari -->
+                <div class="watch-item">
+                  <div class="watch-student-meta">
+                    <div class="watch-avatar" style="background-color: #F8E7BE; color: #7B4E00;">SK</div>
+                    <div class="watch-info">
+                      <h4>Sunita Kumari <span class="grade-tag">Grade 6</span></h4>
+                      <p>
+                        <span class="badge badge-warning" style="font-size: 0.72rem; padding: 2px 7px;">Needs Attention (43%)</span>
+                        <span style="margin-left: 6px;">Foundational fractions lag • Science pacing on track</span>
+                      </p>
+                    </div>
+                  </div>
+                  <div class="watch-mentor-info">
+                    <span>Mentor</span>
+                    <strong>Priya Sharma</strong>
+                  </div>
+                  <div class="watch-actions">
+                    <button class="btn btn-sage btn-sm btn-pair-mentor" data-id="SAV-2024-015" data-name="Sunita Kumari">
+                      Pair Co-Mentor
+                    </button>
+                    <a href="student-profile.html?id=SAV-2024-015" class="btn btn-outline btn-sm" title="View Profile">
+                      <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                  </div>
+                </div>
+
+                <!-- Rohit Verma -->
+                <div class="watch-item">
+                  <div class="watch-student-meta">
+                    <div class="watch-avatar" style="background-color: #F8E7BE; color: #7B4E00;">RV</div>
+                    <div class="watch-info">
+                      <h4>Rohit Verma <span class="grade-tag">Grade 11</span></h4>
+                      <p>
+                        <span class="badge badge-warning" style="font-size: 0.72rem; padding: 2px 7px;">Review (44%)</span>
+                        <span style="margin-left: 6px;">Physics Kinematics test re-attempt pending</span>
+                      </p>
+                    </div>
+                  </div>
+                  <div class="watch-mentor-info">
+                    <span>Mentor</span>
+                    <strong>Aman Verma</strong>
+                  </div>
+                  <div class="watch-actions">
+                    <button class="btn btn-outline btn-sm btn-retest-queued" data-id="SAV-2024-099" data-name="Rohit Verma">
+                      Re-Test Queued
+                    </button>
+                    <a href="student-profile.html?id=SAV-2024-099" class="btn btn-outline btn-sm" title="View Profile">
+                      <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Sub-banner footer note -->
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border-subtle); font-size: 0.78rem; color: var(--text-muted);">
+                <span>Displaying 4 of 5 flagged learners. Remaining 1 child (Divya P., Grade 3) has paired sibling mentor.</span>
+                <a href="student-management.html?filter=needs-support" style="font-weight: 600; color: var(--primary-dark);">
+                  View Full Remedial Matrix &rarr;
+                </a>
+              </div>
+            </div>
+
+            <!-- Curriculum Mastery Index -->
+            <div class="dashboard-card">
+              <div class="card-title-row">
+                <div class="card-title-group">
+                  <h2>Curriculum Mastery Index</h2>
+                  <p>Aggregated syllabus covered vs state curriculum benchmarks</p>
+                </div>
+                <button class="btn btn-outline btn-sm" id="btn-export-curriculum-csv">
+                  <i class="fa-solid fa-download"></i> Export CSV
+                </button>
+              </div>
+
+              <div class="mastery-grid">
+                <!-- Mathematics -->
+                <div class="mastery-item">
+                  <div class="mastery-header">
+                    <span class="mastery-subject">
+                      <i class="fa-solid fa-calculator" style="color: var(--secondary-green);"></i>
+                      Mathematics
+                    </span>
+                    <span class="mastery-percentage">62%</span>
+                  </div>
+                  <div class="mastery-bar-wrap">
+                    <div class="mastery-bar-fill" style="width: 62%;"></div>
+                  </div>
+                  <div class="mastery-meta">
+                    <span>Algebra • Geometry • Calculus</span>
+                    <span style="color: var(--warning-text); font-weight: 600;">3 flagged units</span>
+                  </div>
+                </div>
+
+                <!-- Natural Sciences -->
+                <div class="mastery-item">
+                  <div class="mastery-header">
+                    <span class="mastery-subject">
+                      <i class="fa-solid fa-flask" style="color: var(--secondary-green);"></i>
+                      Natural Sciences
+                    </span>
+                    <span class="mastery-percentage">74%</span>
+                  </div>
+                  <div class="mastery-bar-wrap">
+                    <div class="mastery-bar-fill" style="width: 74%;"></div>
+                  </div>
+                  <div class="mastery-meta">
+                    <span>Mechanics • Organic • Optics</span>
+                    <span style="color: var(--secondary-green); font-weight: 600;">On pace</span>
+                  </div>
+                </div>
+
+                <!-- Language & Lit -->
+                <div class="mastery-item">
+                  <div class="mastery-header">
+                    <span class="mastery-subject">
+                      <i class="fa-solid fa-book-open" style="color: var(--secondary-green);"></i>
+                      Language & Lit
+                    </span>
+                    <span class="mastery-percentage">78%</span>
+                  </div>
+                  <div class="mastery-bar-wrap">
+                    <div class="mastery-bar-fill" style="width: 78%;"></div>
+                  </div>
+                  <div class="mastery-meta">
+                    <span>Grammar • Prose • Spoken Club</span>
+                    <span style="color: var(--secondary-green); font-weight: 600;">+12% over goal</span>
+                  </div>
+                </div>
+
+                <!-- Social Studies -->
+                <div class="mastery-item">
+                  <div class="mastery-header">
+                    <span class="mastery-subject">
+                      <i class="fa-solid fa-landmark" style="color: var(--secondary-green);"></i>
+                      Social Studies
+                    </span>
+                    <span class="mastery-percentage">56%</span>
+                  </div>
+                  <div class="mastery-bar-wrap">
+                    <div class="mastery-bar-fill" style="width: 56%; background-color: var(--warning-badge);"></div>
+                  </div>
+                  <div class="mastery-meta">
+                    <span>Civics • Modern History</span>
+                    <span style="color: var(--text-muted);">Target: 70% by Dec</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column -->
+          <div style="display: flex; flex-direction: column; gap: 24px;">
+            <!-- Mentor Consistency -->
+            <div class="dashboard-card">
+              <div class="card-title-row">
+                <div class="card-title-group">
+                  <div style="display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-circle-check" style="color: var(--secondary-green);"></i>
+                    <h3 style="font-size: 1.1rem; color: var(--primary-dark);">Mentor Consistency</h3>
+                  </div>
+                </div>
+                <span class="badge badge-success">100% Attendance</span>
+              </div>
+
+              <div class="mentor-list">
+                <div class="mentor-row">
+                  <div class="mentor-col-left">
+                    <div class="mentor-initials">PS</div>
+                    <div>
+                      <div class="mentor-name">Priya Sharma</div>
+                      <div class="mentor-details">Mathematics • 42 hrs logged</div>
+                    </div>
+                  </div>
+                  <span class="badge badge-sage">24/24 Sessions</span>
+                </div>
+
+                <div class="mentor-row">
+                  <div class="mentor-col-left">
+                    <div class="mentor-initials" style="background-color: var(--secondary-green);">AV</div>
+                    <div>
+                      <div class="mentor-name">Aman Verma</div>
+                      <div class="mentor-details">Physics • 38 hrs logged</div>
+                    </div>
+                  </div>
+                  <span class="badge badge-sage">22/22 Sessions</span>
+                </div>
+
+                <div class="mentor-row">
+                  <div class="mentor-col-left">
+                    <div class="mentor-initials" style="background-color: #2E6855;">SR</div>
+                    <div>
+                      <div class="mentor-name">Sneha Rao</div>
+                      <div class="mentor-details">Basic English • 36 hrs</div>
+                    </div>
+                  </div>
+                  <span class="badge badge-sage">20/20 Sessions</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pending Submissions -->
+            <div class="dashboard-card">
+              <div class="card-title-row">
+                <div class="card-title-group">
+                  <div style="display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-clock" style="color: var(--danger-badge);"></i>
+                    <h3 style="font-size: 1.1rem; color: var(--primary-dark);">Pending Submissions</h3>
+                  </div>
+                </div>
+                <span class="badge badge-danger">3 Overdue &gt;48h</span>
+              </div>
+
+              <div class="pending-list">
+                <div class="pending-item">
+                  <div class="pending-info">
+                    <strong>Rohan K. (Chemistry)</strong>
+                    <span>Session Log #409 (52h overdue)</span>
+                  </div>
+                  <button class="btn btn-outline btn-sm send-single-ping" data-mentor="Rohan K.">
+                    <i class="fa-regular fa-bell"></i>
+                  </button>
+                </div>
+
+                <div class="pending-item">
+                  <div class="pending-info">
+                    <strong>Meera Sen (Grade 5 English)</strong>
+                    <span>Quiz Marks Update (64h overdue)</span>
+                  </div>
+                  <button class="btn btn-outline btn-sm send-single-ping" data-mentor="Meera Sen">
+                    <i class="fa-regular fa-bell"></i>
+                  </button>
+                </div>
+              </div>
+
+              <button class="btn btn-outline" style="width: 100%; margin-top: 14px; font-size: 0.82rem;" id="btn-broadcast-reminders">
+                <i class="fa-solid fa-bullhorn"></i> Broadcast Push Reminders
+              </button>
+            </div>
+
+            <!-- Contact Numbers -->
+            <div class="contact-banner">
+              <h4>Contact Number:</h4>
+              <p><strong>President:</strong> +91 8826315090</p>
+              <p><strong>Vice President:</strong> +91 9503139572</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Savera Governance & Community Integrity Footer -->
+        <footer class="governance-footer">
+          <div class="gov-left">
+            <div class="gov-icon-box">
+              <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <div class="gov-text">
+              <h4>Savera Governance & Community Integrity</h4>
+              <p>All operations comply with Free Education Policy 2024. Next volunteer orientation: Nov 16th.</p>
+            </div>
+          </div>
+          <div class="gov-actions">
+            <button class="btn btn-outline" id="btn-download-pdf-report">
+              <i class="fa-solid fa-file-pdf"></i> Download Comprehensive PDF Report
+            </button>
+            <button class="btn btn-primary" id="btn-create-json-snapshot">
+              <i class="fa-solid fa-database"></i> Create Full JSON Snapshot
+            </button>
+          </div>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal: Enroll Student -->
+  <div class="modal-backdrop" id="modal-enroll-student">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3 class="modal-title">Enroll New Student</h3>
+        <button class="modal-close" id="btn-close-enroll">&times;</button>
+      </div>
+      <form id="form-enroll-student">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label" for="student-name">Full Student Name *</label>
+            <input type="text" id="student-name" class="form-input" required placeholder="e.g. Aarav Sharma">
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+            <div class="form-group">
+              <label class="form-label" for="student-grade">Grade / Standard *</label>
+              <select id="student-grade" class="form-select" required>
+                <option value="1">Grade 1 (Primary)</option>
+                <option value="2">Grade 2 (Primary)</option>
+                <option value="3">Grade 3 (Primary)</option>
+                <option value="4">Grade 4 (Primary)</option>
+                <option value="5">Grade 5 (Middle)</option>
+                <option value="6">Grade 6 (Middle)</option>
+                <option value="7" selected>Grade 7 (Middle)</option>
+                <option value="8">Grade 8 (Middle)</option>
+                <option value="9">Grade 9 (Secondary)</option>
+                <option value="10">Grade 10 (Secondary)</option>
+                <option value="11">Grade 11 (Senior)</option>
+                <option value="12">Grade 12 (Senior)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="student-section">Section</label>
+              <input type="text" id="student-section" class="form-input" placeholder="e.g. Section A" value="Section A">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="student-mentor">Assign Primary Volunteer Mentor</label>
+            <select id="student-mentor" class="form-select">
+              <option value="Priya Sharma">Priya Sharma (Mathematics)</option>
+              <option value="Aman Verma">Aman Verma (Physics)</option>
+              <option value="Sneha Rao">Sneha Rao (English Dept.)</option>
+              <option value="Vikram Joshi">Vikram Joshi (Physics Lab)</option>
+              <option value="Arjun Nair">Arjun Nair (Engineering Student)</option>
+              <option value="Meera Sen">Meera Sen (Primary Specialist)</option>
+              <option value="Unassigned">Unassigned (Queue for pairing)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="student-center">Campus Centre Location</label>
+            <input type="text" id="student-center" class="form-input" value="Campus Room B (OA L01)">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="student-notes">Initial Academic Diagnostic Notes</label>
+            <textarea id="student-notes" class="form-textarea" placeholder="Baseline assessment score, key strength or struggling topics..."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" id="btn-cancel-enroll">Cancel</button>
+          <button type="submit" class="btn btn-primary">Enroll Student</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Register Mentor -->
+  <div class="modal-backdrop" id="modal-register-mentor">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3 class="modal-title">Register Collegiate Mentor</h3>
+        <button class="modal-close" id="btn-close-mentor">&times;</button>
+      </div>
+      <form id="form-register-mentor">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label" for="mentor-name">Full Volunteer Name *</label>
+            <input type="text" id="mentor-name" class="form-input" required placeholder="e.g. Tanya Saxena">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="mentor-subject">Subject Competency</label>
+            <select id="mentor-subject" class="form-select">
+              <option value="Mathematics">Mathematics</option>
+              <option value="Physics">Physics & Natural Science</option>
+              <option value="Chemistry">Chemistry & STEM</option>
+              <option value="English & Humanities">English & Humanities</option>
+              <option value="Social Studies">Social Studies</option>
+              <option value="Primary Education">Primary Foundational</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="mentor-college">College / University Year</label>
+            <input type="text" id="mentor-college" class="form-input" placeholder="e.g. B.Tech 2nd Year, IIT Delhi">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" id="btn-cancel-mentor">Cancel</button>
+          <button type="submit" class="btn btn-primary">Register Mentor</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Schedule Remedial -->
+  <div class="modal-backdrop" id="modal-schedule-remedial">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3 class="modal-title" id="remedial-modal-title">Schedule Remedial Session</h3>
+        <button class="modal-close" id="btn-close-remedial">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="margin-bottom: 14px; font-size: 0.88rem;">
+          Assign dedicated 1-on-1 booster coaching for <strong id="remedial-student-name">Amit Patel</strong> to resolve milestone gaps.
+        </p>
+        <div class="form-group">
+          <label class="form-label">Target Milestone Focus</label>
+          <input type="text" id="remedial-topic-input" class="form-input" value="Foundational Trigonometric Ratios & Vectors">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Scheduled Date & Shift</label>
+          <input type="text" id="remedial-date-input" class="form-input" value="Tomorrow, Friday • Room B (5:00 - 6:30 PM)">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" id="btn-cancel-remedial">Cancel</button>
+        <button type="button" class="btn btn-primary" id="btn-confirm-remedial">Confirm Remedial Session</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="js/api.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,217 @@
+/* ==========================================================================
+   LearnSphere - Savera Community Initiative
+   Responsive Stylesheet (responsive.css)
+   ========================================================================== */
+
+/* Large Tablets & Small Desktops (<= 1080px) */
+@media (max-width: 1080px) {
+  :root {
+    --sidebar-width: 220px;
+  }
+
+  .dashboard-grid-2col {
+    grid-template-columns: 1fr;
+  }
+
+  .subject-curriculum-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .active-students-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .understanding-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Tablets (<= 860px) */
+@media (max-width: 860px) {
+  :root {
+    --sidebar-width: 260px;
+  }
+
+  .sidebar {
+    transform: translateX(-100%);
+    box-shadow: 2px 0 16px rgba(0, 0, 0, 0.15);
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .sidebar-backdrop {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(6, 75, 56, 0.4);
+    z-index: 90;
+    display: none;
+  }
+
+  .sidebar-backdrop.active {
+    display: block;
+  }
+
+  .main-wrapper {
+    margin-left: 0;
+  }
+
+  .mobile-menu-toggle {
+    display: block;
+  }
+
+  .top-header {
+    padding: 0 20px;
+  }
+
+  .page-body {
+    padding: 16px 20px 40px;
+  }
+
+  .landing-main {
+    grid-template-columns: 1fr;
+    padding: 20px 24px 40px;
+    gap: 36px;
+  }
+
+  .landing-header {
+    padding: 16px 24px;
+  }
+
+  .landing-nav {
+    display: none; /* Can be accessed via mobile actions */
+  }
+
+  .hero-title {
+    font-size: 2.4rem;
+  }
+
+  .kpi-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .mastery-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .active-students-row {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-hero-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .profile-kpi-ring-group {
+    width: 100%;
+    justify-content: space-around;
+  }
+}
+
+/* Mobile Devices (<= 580px) */
+@media (max-width: 580px) {
+  .hero-title {
+    font-size: 2rem;
+  }
+
+  .feature-icons-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .kpi-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .subject-curriculum-row {
+    grid-template-columns: 1fr;
+  }
+
+  .understanding-cards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .page-header-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .page-actions-group {
+    justify-content: flex-start;
+  }
+
+  .watch-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .watch-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .table-filter-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filter-search-box {
+    width: 100%;
+  }
+
+  .filter-select {
+    width: 100%;
+  }
+
+  .modal-container {
+    margin: 10px;
+    max-height: 94vh;
+  }
+
+  .governance-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .gov-actions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .gov-actions .btn {
+    width: 100%;
+  }
+}
+
+/* Print Stylesheet for Profile & Reports */
+@media print {
+  .sidebar,
+  .top-header,
+  .page-actions-group,
+  .profile-bottom-cta,
+  .modal-backdrop,
+  #toast-container,
+  .role-switcher-box {
+    display: none !important;
+  }
+
+  body {
+    background-color: #FFFFFF !important;
+    color: #000000 !important;
+  }
+
+  .main-wrapper {
+    margin-left: 0 !important;
+  }
+
+  .page-body {
+    padding: 0 !important;
+  }
+
+  .dashboard-card, .profile-hero-card, .subject-progress-card {
+    box-shadow: none !important;
+    border: 1px solid #CCC !important;
+    break-inside: avoid;
+  }
+}

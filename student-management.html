@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Management – Savera Community Initiative | LearnSphere</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Shared Sidebar -->
+    <aside class="sidebar">
+      <div>
+        <a href="index.html" class="sidebar-brand">
+          <div class="sun-icon">
+            <i class="fa-solid fa-sun"></i>
+          </div>
+          <div>
+            <div class="brand-title">LearnSphere</div>
+            <div class="brand-sub">Savera Community Initiative</div>
+          </div>
+        </a>
+
+        <div class="sidebar-section-title">MAIN CURRICULUM</div>
+        <ul class="sidebar-nav">
+          <li class="nav-item">
+            <a href="admin-dashboard.html" class="nav-link">
+              <i class="fa-solid fa-chart-pie"></i>
+              <span>Administrator Dashboard</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="volunteer-dashboard.html" class="nav-link">
+              <i class="fa-solid fa-table-cells-large"></i>
+              <span>Volunteer Dashboard</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="student-management.html" class="nav-link active">
+              <i class="fa-solid fa-graduation-cap"></i>
+              <span>Student Management</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="student-profile.html" class="nav-link">
+              <i class="fa-solid fa-user-graduate"></i>
+              <span>Student Profile & Progress</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="daily-teaching-update.html" class="nav-link">
+              <i class="fa-solid fa-calendar-check"></i>
+              <span>Daily Teaching Update</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="assessments-homework.html" class="nav-link">
+              <i class="fa-solid fa-file-lines"></i>
+              <span>Assessments & Homework</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-footer">
+        <div>
+          <div class="role-switcher-title">
+            <span>Demo Perspective</span>
+            <span>Quick Switch</span>
+          </div>
+          <div class="role-switcher-box">
+            <button type="button" class="role-switch-btn active" id="quick-switch-volunteer">Volunteer</button>
+            <button type="button" class="role-switch-btn" id="quick-switch-admin">Admin</button>
+          </div>
+        </div>
+        <div class="sidebar-org-tag">
+          Savera Community Club • Free Education for Grades 1–12
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-wrapper">
+      <!-- Top Header -->
+      <header class="top-header">
+        <div class="header-left-badge">
+          <button class="mobile-menu-toggle" aria-label="Toggle Navigation Menu">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+
+        <div class="header-user-profile" id="header-user-profile">
+          <div class="user-info-text">
+            <div class="user-name-title" id="header-user-name">Volunteer: Priya Sharma</div>
+            <div class="user-sub-title" id="header-user-sub">Department of Mathematics</div>
+          </div>
+          <div class="user-avatar-circle" id="header-user-avatar">PS</div>
+          <i class="fa-solid fa-chevron-down" style="font-size: 0.75rem; color: var(--text-muted);"></i>
+
+          <!-- Dropdown Menu -->
+          <div class="user-dropdown-menu" id="user-dropdown-menu">
+            <a href="student-management.html" class="dropdown-item">
+              <i class="fa-solid fa-graduation-cap"></i> Student Management
+            </a>
+            <a href="#" class="dropdown-item" id="btn-header-reset-data">
+              <i class="fa-solid fa-rotate-left"></i> Reset Demo Data
+            </a>
+            <hr style="border: none; border-top: 1px solid var(--border-subtle); margin: 4px 0;">
+            <a href="#" class="dropdown-item text-danger" id="btn-header-logout">
+              <i class="fa-solid fa-arrow-right-from-bracket"></i> Logout
+            </a>
+          </div>
+        </div>
+      </header>
+
+      <!-- Page Body -->
+      <main class="page-body">
+        <!-- Title and Top Action Buttons -->
+        <div class="page-header-row">
+          <div class="page-title-group">
+            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
+              <span class="badge badge-sage">
+                <span class="badge-dot dot-success"></span> Savera Enrolment Term: 2024–2025
+              </span>
+              <span style="font-size: 0.76rem; color: var(--text-muted);">Updated 14 mins ago</span>
+            </div>
+            <h1>Student Management</h1>
+            <p>update all information of the students here</p>
+          </div>
+
+          <div class="page-actions-group">
+            <button class="btn btn-outline" id="btn-export-directory-csv">
+              <i class="fa-solid fa-download"></i> Export Directory
+            </button>
+            <button class="btn btn-primary" id="btn-open-add-student">
+              <i class="fa-solid fa-user-plus"></i> + Add New Student
+            </button>
+          </div>
+        </div>
+
+        <!-- 4 Statistics KPI Cards -->
+        <section class="kpi-grid" style="grid-template-columns: repeat(4, 1fr);">
+          <div class="kpi-card">
+            <div class="kpi-header">
+              <span class="kpi-label">ACTIVE LEARNERS</span>
+              <i class="fa-solid fa-user-check kpi-icon"></i>
+            </div>
+            <div class="kpi-value" id="kpi-active-learners">64</div>
+            <div class="kpi-subtext">
+              <span style="color: var(--secondary-green); font-weight: 600;">+6 this month</span><br>
+              100% Free Savera Campus
+            </div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-header">
+              <span class="kpi-label">ASSIGNED MENTORS</span>
+              <i class="fa-solid fa-chalkboard-user kpi-icon"></i>
+            </div>
+            <div class="kpi-value" id="kpi-mentors-count">28</div>
+            <div class="kpi-subtext">
+              Collegiate Volunteers<br>
+              Ratio 1 : 2.3 student/mentor
+            </div>
+          </div>
+
+          <div class="kpi-card urgent">
+            <div class="kpi-header">
+              <span class="kpi-label">NEEDS SUPPORT</span>
+              <i class="fa-solid fa-triangle-exclamation kpi-icon" style="color: var(--danger-badge);"></i>
+            </div>
+            <div class="kpi-value" id="kpi-needs-support">5</div>
+            <div class="kpi-subtext">
+              <span class="badge badge-danger" style="font-size: 0.68rem; padding: 1px 6px;">&lt; 45% Score</span><br>
+              Special coaching targeted
+            </div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-header">
+              <span class="kpi-label">UNASSIGNED CHILDREN</span>
+              <i class="fa-solid fa-user-clock kpi-icon" style="color: #E7C66E;"></i>
+            </div>
+            <div class="kpi-value" id="kpi-unassigned-count">1</div>
+            <div class="kpi-subtext">
+              <span class="badge badge-warning" style="font-size: 0.68rem; padding: 1px 6px;">Urgent intake</span><br>
+              Pending volunteer pairing
+            </div>
+          </div>
+        </section>
+
+        <!-- Search & Filter Controls -->
+        <div class="table-filter-bar">
+          <div class="filter-search-box input-with-icon">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="filter-search-input" class="form-input" placeholder="Search student by name, student ID, or school">
+          </div>
+
+          <select id="filter-subject-select" class="filter-select">
+            <option value="all">All Subjects</option>
+            <option value="Mathematics">Mathematics</option>
+            <option value="Science">Science / Physics</option>
+            <option value="English">English / Literature</option>
+            <option value="Social Studies">Social Studies</option>
+            <option value="Hindi">Hindi Sahitya</option>
+          </select>
+
+          <select id="filter-volunteer-select" class="filter-select">
+            <option value="all">All Volunteers</option>
+            <option value="Priya Sharma">Priya Sharma</option>
+            <option value="Sneha Rao">Sneha Rao</option>
+            <option value="Vikram Joshi">Vikram Joshi</option>
+            <option value="Arjun Nair">Arjun Nair</option>
+            <option value="Meera Sen">Meera Sen</option>
+            <option value="Rohit Das">Rohit Das</option>
+            <option value="Unassigned">Unassigned</option>
+          </select>
+
+          <select id="filter-sort-select" class="filter-select">
+            <option value="progress-desc">Progress: High to Low</option>
+            <option value="progress-asc">Progress: Low to High</option>
+            <option value="name-asc">Name: A to Z</option>
+            <option value="attendance-desc">Attendance: High to Low</option>
+          </select>
+        </div>
+
+        <!-- Grade Band Filter Pills -->
+        <div class="grade-band-pills">
+          <button type="button" class="grade-pill-btn active" data-band="all">All Grades</button>
+          <button type="button" class="grade-pill-btn" data-band="Grade 1-4">Grade 1–4 (Primary)</button>
+          <button type="button" class="grade-pill-btn" data-band="Grade 5-8">Grade 5–8 (Middle)</button>
+          <button type="button" class="grade-pill-btn" data-band="Grade 9-10">Grade 9–10 (Secondary)</button>
+          <button type="button" class="grade-pill-btn" data-band="Grade 11-12">Grade 11–12 (Senior)</button>
+        </div>
+
+        <!-- Student Directory Table -->
+        <div class="data-table-container">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>STUDENT / ID</th>
+                <th>GRADE</th>
+                <th>ASSIGNED VOLUNTEER</th>
+                <th>ENROLLED SUBJECTS</th>
+                <th>COMPETENCY PROGRESS</th>
+                <th>STATUS</th>
+                <th>LAST UPDATED</th>
+                <th>ACTIONS</th>
+              </tr>
+            </thead>
+            <tbody id="student-table-tbody">
+              <!-- Dynamically populated via js/students.js -->
+            </tbody>
+          </table>
+
+          <!-- Pagination Bar -->
+          <div class="table-pagination-row">
+            <span id="pagination-summary">Showing 1–8 of 64 students enrolled in Savera</span>
+            <div class="pagination-controls" id="pagination-buttons">
+              <button class="page-num-btn" id="btn-page-prev">&lt;</button>
+              <button class="page-num-btn active">1</button>
+              <button class="page-num-btn">2</button>
+              <button class="page-num-btn">3</button>
+              <span style="padding: 0 4px; color: var(--text-light);">&hellip;</span>
+              <button class="page-num-btn">8</button>
+              <button class="page-num-btn" id="btn-page-next">&gt;</button>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal: Add New Student -->
+  <div class="modal-backdrop" id="modal-add-student">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3 class="modal-title">Add New Student to Directory</h3>
+        <button class="modal-close" id="btn-close-add-student">&times;</button>
+      </div>
+      <form id="form-add-student">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label" for="add-student-name">Full Name *</label>
+            <input type="text" id="add-student-name" class="form-input" required placeholder="e.g. Riya Sen">
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+            <div class="form-group">
+              <label class="form-label" for="add-student-grade">Grade *</label>
+              <select id="add-student-grade" class="form-select" required>
+                <option value="1">Grade 1</option>
+                <option value="2">Grade 2</option>
+                <option value="3">Grade 3</option>
+                <option value="4">Grade 4</option>
+                <option value="5">Grade 5</option>
+                <option value="6">Grade 6</option>
+                <option value="7" selected>Grade 7</option>
+                <option value="8">Grade 8</option>
+                <option value="9">Grade 9</option>
+                <option value="10">Grade 10</option>
+                <option value="11">Grade 11</option>
+                <option value="12">Grade 12</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="add-student-section">Section</label>
+              <input type="text" id="add-student-section" class="form-input" value="Section A">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="add-student-mentor">Assigned Volunteer</label>
+            <select id="add-student-mentor" class="form-select">
+              <option value="Priya Sharma (Assigned to Me)">Priya Sharma (Assigned to Me)</option>
+              <option value="Sneha Rao (English Dept.)">Sneha Rao (English Dept.)</option>
+              <option value="Vikram Joshi (Physics Lab)">Vikram Joshi (Physics Lab)</option>
+              <option value="Arjun Nair (Engineering Student)">Arjun Nair (Engineering Student)</option>
+              <option value="Meera Sen (Primary Specialist)">Meera Sen (Primary Specialist)</option>
+              <option value="Unassigned">Unassigned (Queue for pairing)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="add-student-subjects">Enrolled Subjects (comma separated)</label>
+            <input type="text" id="add-student-subjects" class="form-input" value="Mathematics, Science, English">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="add-student-baseline">Baseline Competency (%)</label>
+            <input type="number" id="add-student-baseline" class="form-input" min="0" max="100" value="65">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" id="btn-cancel-add-student">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Student</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Edit Student -->
+  <div class="modal-backdrop" id="modal-edit-student">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3 class="modal-title">Edit Student Information</h3>
+        <button class="modal-close" id="btn-close-edit-student">&times;</button>
+      </div>
+      <form id="form-edit-student">
+        <input type="hidden" id="edit-student-id">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label" for="edit-student-name">Full Name *</label>
+            <input type="text" id="edit-student-name" class="form-input" required>
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+            <div class="form-group">
+              <label class="form-label" for="edit-student-grade">Grade</label>
+              <input type="number" id="edit-student-grade" class="form-input" min="1" max="12">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="edit-student-status">Academic Status</label>
+              <select id="edit-student-status" class="form-select">
+                <option value="Active">Active</option>
+                <option value="Needs Support">Needs Support</option>
+                <option value="Thriving">Thriving</option>
+                <option value="Pending Volunteer">Pending Volunteer</option>
+                <option value="Review">Review</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="edit-student-mentor">Assigned Volunteer</label>
+            <input type="text" id="edit-student-mentor" class="form-input">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="edit-student-notes">Coordinator Notes</label>
+            <textarea id="edit-student-notes" class="form-textarea"></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" id="btn-cancel-edit-student">Cancel</button>
+          <button type="submit" class="btn btn-primary">Update Information</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Assign Volunteer Pairing -->
+  <div class="modal-backdrop" id="modal-assign-volunteer">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3 class="modal-title">Pair Collegiate Volunteer</h3>
+        <button class="modal-close" id="btn-close-pairing">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: 0.88rem; margin-bottom: 14px;">
+          Assign a dedicated volunteer mentor for <strong id="pairing-student-name">Karan Singh</strong>.
+        </p>
+        <div class="form-group">
+          <label class="form-label">Available Mentors</label>
+          <select id="select-pairing-mentor" class="form-select">
+            <option value="Priya Sharma">Priya Sharma (Mathematics Club)</option>
+            <option value="Aman Verma">Aman Verma (Physics / Science)</option>
+            <option value="Sneha Rao">Sneha Rao (English Dept.)</option>
+            <option value="Vikram Joshi">Vikram Joshi (Physics Lab)</option>
+            <option value="Arjun Nair">Arjun Nair (STEM Engineering)</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" id="btn-cancel-pairing">Cancel</button>
+        <button type="button" class="btn btn-primary" id="btn-confirm-pairing">Confirm Pairing</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="js/api.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/students.js"></script>
+</body>
+</html>

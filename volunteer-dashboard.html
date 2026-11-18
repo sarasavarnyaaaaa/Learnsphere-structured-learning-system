@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Volunteer Dashboard – Priya Sharma | LearnSphere</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Shared Sidebar -->
+    <aside class="sidebar">
+      <div>
+        <a href="index.html" class="sidebar-brand">
+          <div class="sun-icon">
+            <i class="fa-solid fa-sun"></i>
+          </div>
+          <div>
+            <div class="brand-title">LearnSphere</div>
+            <div class="brand-sub">Savera Community Initiative</div>
+          </div>
+        </a>
+
+        <div class="sidebar-section-title">MAIN CURRICULUM</div>
+        <ul class="sidebar-nav">
+          <li class="nav-item">
+            <a href="admin-dashboard.html" class="nav-link">
+              <i class="fa-solid fa-chart-pie"></i>
+              <span>Administrator Dashboard</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="volunteer-dashboard.html" class="nav-link active">
+              <i class="fa-solid fa-table-cells-large"></i>
+              <span>Volunteer Dashboard</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="student-management.html" class="nav-link">
+              <i class="fa-solid fa-graduation-cap"></i>
+              <span>Student Management</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="student-profile.html" class="nav-link">
+              <i class="fa-solid fa-user-graduate"></i>
+              <span>Student Profile & Progress</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="daily-teaching-update.html" class="nav-link">
+              <i class="fa-solid fa-calendar-check"></i>
+              <span>Daily Teaching Update</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="assessments-homework.html" class="nav-link">
+              <i class="fa-solid fa-file-lines"></i>
+              <span>Assessments & Homework</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-footer">
+        <div>
+          <div class="role-switcher-title">
+            <span>Demo Perspective</span>
+            <span>Quick Switch</span>
+          </div>
+          <div class="role-switcher-box">
+            <button type="button" class="role-switch-btn active" id="quick-switch-volunteer">Volunteer</button>
+            <button type="button" class="role-switch-btn" id="quick-switch-admin">Admin</button>
+          </div>
+        </div>
+        <div class="sidebar-org-tag">
+          Savera Community Club • Free Education for Grades 1–12
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-wrapper">
+      <!-- Top Header -->
+      <header class="top-header">
+        <div class="header-left-badge">
+          <button class="mobile-menu-toggle" aria-label="Toggle Navigation Menu">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+
+        <div class="header-user-profile" id="header-user-profile">
+          <div class="user-info-text">
+            <div class="user-name-title" id="header-user-name">Volunteer: Priya Sharma</div>
+            <div class="user-sub-title" id="header-user-sub">Department of Mathematics</div>
+          </div>
+          <div class="user-avatar-circle" id="header-user-avatar">PS</div>
+          <i class="fa-solid fa-chevron-down" style="font-size: 0.75rem; color: var(--text-muted);"></i>
+
+          <!-- Dropdown Menu -->
+          <div class="user-dropdown-menu" id="user-dropdown-menu">
+            <a href="volunteer-dashboard.html" class="dropdown-item">
+              <i class="fa-solid fa-table-cells-large"></i> Volunteer Workspace
+            </a>
+            <a href="admin-dashboard.html" class="dropdown-item">
+              <i class="fa-solid fa-shield-halved"></i> Switch to Admin
+            </a>
+            <a href="#" class="dropdown-item" id="btn-header-reset-data">
+              <i class="fa-solid fa-rotate-left"></i> Reset Demo Data
+            </a>
+            <hr style="border: none; border-top: 1px solid var(--border-subtle); margin: 4px 0;">
+            <a href="#" class="dropdown-item text-danger" id="btn-header-logout">
+              <i class="fa-solid fa-arrow-right-from-bracket"></i> Logout
+            </a>
+          </div>
+        </div>
+      </header>
+
+      <!-- Page Body -->
+      <main class="page-body">
+        <!-- Personalized Greeting & Top Actions -->
+        <div class="page-header-row">
+          <div class="page-title-group">
+            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
+              <span class="badge badge-sage">
+                <span class="badge-dot dot-success"></span> B.Tech 3rd Yr • Savera Math Volunteer
+              </span>
+            </div>
+            <h1>Hey Priya! 👋</h1>
+            <p style="font-weight: 500;">
+              (B.Tech 3rd Yr • Savera Math Volunteer)
+            </p>
+            <p style="margin-top: 2px;">
+              <i class="fa-regular fa-calendar" style="margin-right: 4px;"></i>
+              Thursday, Oct 24, 2024 &bull; <span style="color: var(--primary-dark); font-weight: 600;">Room B &bull; Today's shift: 3:30 – 7:00 PM</span>
+            </p>
+          </div>
+
+          <div class="page-actions-group">
+            <button class="btn btn-outline" id="btn-open-attendance-sheet">
+              <i class="fa-solid fa-clipboard-user"></i> Attendance Sheet
+            </button>
+            <a href="student-profile.html?id=SAV-2024-042" class="btn btn-outline">
+              <i class="fa-regular fa-star" style="color: #DFA935;"></i> View Student Progress
+            </a>
+          </div>
+        </div>
+
+        <!-- 3 Statistics Cards -->
+        <section class="kpi-grid" style="grid-template-columns: repeat(3, 1fr);">
+          <div class="kpi-card">
+            <div class="kpi-header">
+              <span class="kpi-label">ASSIGNED LEARNERS</span>
+              <i class="fa-solid fa-user-group kpi-icon"></i>
+            </div>
+            <div class="kpi-value" id="kpi-assigned-learners">6 <span style="font-size: 1.1rem; font-weight: 500;">kids</span></div>
+            <div class="kpi-subtext">
+              Grades 6–8 Math & Science<br>
+              <span class="badge badge-sage" style="margin-top: 4px;">
+                <i class="fa-solid fa-heart" style="color: #D94343;"></i> 2 newly joined
+              </span>
+            </div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-header">
+              <span class="kpi-label">CLASSES TAUGHT THIS MONTH</span>
+              <i class="fa-solid fa-graduation-cap kpi-icon"></i>
+            </div>
+            <div class="kpi-value" id="kpi-classes-month">18 <span style="font-size: 1.1rem; font-weight: 500;">sessions</span></div>
+            <div class="kpi-subtext">
+              32.5 Total Volunteer Hours
+              <div class="kpi-progress">
+                <div class="kpi-progress-bar" style="width: 78%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-header">
+              <span class="kpi-label">CONTINUITY SCORE</span>
+              <i class="fa-solid fa-shield-halved kpi-icon"></i>
+            </div>
+            <div class="kpi-value">96%</div>
+            <div class="kpi-subtext">
+              on-time handovers<br>
+              <span style="color: var(--secondary-green); font-weight: 600;">Keeps peer mentors in sync</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Live Educational Inspiration & STEM Fact (Evaluation Parameter 1: External API Integration) -->
+        <div class="dashboard-card" id="external-inspiration-card" style="margin-bottom: 24px; padding: 18px 22px; background: linear-gradient(135deg, #FFFFFF 0%, #F5FBF8 100%); border-left: 4px solid var(--secondary-green);">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 8px;">
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span class="badge badge-sage" style="font-size: 0.72rem; padding: 3px 8px;">
+                <i class="fa-solid fa-cloud-arrow-down"></i> Live External Educational API
+              </span>
+              <span id="external-api-source-badge" style="font-size: 0.75rem; color: var(--text-muted); font-weight: 500;">
+                Quotable API &bull; Educational Thought of the Day
+              </span>
+            </div>
+            <button type="button" id="btn-refresh-external-quote" class="btn btn-outline btn-sm" style="font-size: 0.75rem; padding: 3px 10px;" title="Fetch new external educational quote">
+              <i class="fa-solid fa-rotate"></i> Refresh API
+            </button>
+          </div>
+          <div id="external-quote-container" style="display: flex; align-items: flex-start; gap: 14px;">
+            <i class="fa-solid fa-quote-left" style="color: var(--secondary-green); font-size: 1.6rem; opacity: 0.4; margin-top: 2px;"></i>
+            <div style="flex: 1;">
+              <p id="external-quote-text" style="font-size: 0.94rem; color: var(--text-main); font-style: italic; line-height: 1.45; margin-bottom: 6px;">
+                Loading inspirational thought from external API...
+              </p>
+              <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; flex-wrap: wrap; gap: 6px;">
+                <span id="external-quote-author" style="font-weight: 700; color: var(--primary-dark);">&mdash; Connecting to API</span>
+                <span id="external-stem-fact" style="color: var(--text-muted); font-size: 0.75rem;"><i class="fa-solid fa-lightbulb" style="color: #E29B27;"></i> STEM Tip: Practice everyday analogies</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Two Column Main Layout -->
+        <div class="dashboard-grid-2col">
+          <!-- Left Column: Schedule + Progress Tracking -->
+          <div style="display: flex; flex-direction: column; gap: 24px;">
+            <!-- Today's Teaching Schedule -->
+            <div class="dashboard-card">
+              <div class="card-title-row">
+                <div class="card-title-group">
+                  <div style="display: flex; align-items: center; gap: 8px;">
+                    <div style="width: 4px; height: 18px; background: var(--primary-dark); border-radius: 2px;"></div>
+                    <h2>Today's Teaching Schedule</h2>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Schedule Card 1: Rahul Sharma -->
+              <div class="teaching-schedule-card">
+                <div class="schedule-header">
+                  <div class="schedule-student-info">
+                    <img src="assets/images/rahul-avatar.jpg" alt="Rahul Sharma" class="schedule-avatar" onerror="this.src='assets/images/hero-classroom.jpg'">
+                    <div>
+                      <h3 style="font-size: 1.05rem; font-family: var(--font-sans); font-weight: 700; color: var(--text-main);">
+                        Rahul Sharma <span class="badge badge-neutral">Grade 7</span>
+                      </h3>
+                      <p style="font-size: 0.8rem; color: var(--secondary-green); font-weight: 600;">
+                        Mathematics &bull; Linear Equations & Variable Isolation
+                      </p>
+                    </div>
+                  </div>
+                  <div class="schedule-time-badge">
+                    <div class="time">3:30 PM – 5:00 PM</div>
+                    <span class="status-pill badge badge-danger">
+                      <span class="badge-dot dot-danger"></span> Session Over • Log Pending
+                    </span>
+                  </div>
+                </div>
+
+                <div class="mentor-handover-quote">
+                  <div class="mentor-quote-author">
+                    <span><i class="fa-solid fa-turn-down" style="transform: rotate(90deg); margin-right: 4px;"></i> Rohan's note for you:</span>
+                    <span>Yesterday 5:10 PM</span>
+                  </div>
+                  "Rahul nailed variables yesterday! Review negative signs first when shifting across '='. Give him 4 quick scaffolded drills before word problems!"
+                </div>
+
+                <div style="display: flex; align-items: center; gap: 14px; font-size: 0.76rem; color: var(--text-muted); margin-bottom: 12px;">
+                  <span>Target: <strong style="color: var(--primary-dark);">Linear Eq. Ex 4.1</strong></span>
+                  <span>&bull;</span>
+                  <span>Hint: <span style="background: #FAFAF0; padding: 2px 6px; border-radius: 4px; border: 1px solid #ECEBDD;">Whiteboard markers in Room B desk</span></span>
+                </div>
+
+                <div class="schedule-actions-row">
+                  <button class="btn btn-outline btn-sm btn-view-syllabus" data-subject="Mathematics" data-student="Rahul Sharma">
+                    <i class="fa-solid fa-map"></i> View Syllabus Map
+                  </button>
+                  <a href="daily-teaching-update.html?student=SAV-2024-042" class="btn btn-primary btn-sm">
+                    <i class="fa-solid fa-pen-to-square"></i> Add Teaching Note
+                  </a>
+                </div>
+              </div>
+
+              <!-- Schedule Card 2: Sneha Gupta -->
+              <div class="teaching-schedule-card">
+                <div class="schedule-header">
+                  <div class="schedule-student-info">
+                    <div class="watch-avatar" style="background-color: #D2EFE2; color: #064B38; width: 46px; height: 46px; font-size: 1rem;">SG</div>
+                    <div>
+                      <h3 style="font-size: 1.05rem; font-family: var(--font-sans); font-weight: 700; color: var(--text-main);">
+                        Sneha Gupta <span class="badge badge-neutral">Grade 6</span>
+                      </h3>
+                      <p style="font-size: 0.8rem; color: var(--secondary-green); font-weight: 600;">
+                        English & Social Studies &bull; Reading Comprehension & Local Government
+                      </p>
+                    </div>
+                  </div>
+                  <div class="schedule-time-badge">
+                    <div class="time">5:15 PM – 6:30 PM</div>
+                    <span class="status-pill badge badge-sage">
+                      <span class="badge-dot dot-success"></span> Starting in 45m
+                    </span>
+                  </div>
+                </div>
+
+                <div class="mentor-handover-quote" style="border-left-color: var(--secondary-green);">
+                  <div class="mentor-quote-author" style="color: var(--primary-dark);">
+                    <span><i class="fa-solid fa-turn-down" style="transform: rotate(90deg); margin-right: 4px;"></i> Mentor Note &bull; By Neha Sen</span>
+                    <span>2 days ago</span>
+                  </div>
+                  "Sneha finished reading 'The Village Panchayat' chapter. She needs assistance structuring short descriptive answers. Encourage her to speak aloud before writing."
+                </div>
+
+                <div class="schedule-actions-row">
+                  <button class="btn btn-outline btn-sm btn-open-materials" data-material="The Village Panchayat Reading Guide">
+                    <i class="fa-regular fa-file-pdf"></i> Open Reading Materials
+                  </button>
+                  <button class="btn btn-sage btn-sm btn-mark-attendance-direct" data-id="SAV-2024-031" data-name="Sneha Gupta">
+                    <i class="fa-solid fa-check"></i> Mark Attendance
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Active Students Progress Tracking -->
+            <div class="dashboard-card">
+              <div class="card-title-row">
+                <div class="card-title-group">
+                  <h2>Active Students Progress Tracking</h2>
+                  <p>Continuous term metrics across registered subjects</p>
+                </div>
+                <a href="student-management.html" style="font-size: 0.8rem; font-weight: 600; color: var(--primary-dark);">
+                  View All 6 Assigned Learners &rarr;
+                </a>
+              </div>
+
+              <!-- 3 Student Cards -->
+              <div class="active-students-row">
+                <!-- Rahul Sharma -->
+                <div class="active-student-card">
+                  <div>
+                    <div class="active-student-head">
+                      <div class="watch-avatar" style="background-color: #D2EFE2; color: #064B38;">RS</div>
+                      <div>
+                        <h4 style="font-size: 0.92rem; font-weight: 700; color: var(--text-main);">Rahul Sharma</h4>
+                        <p style="font-size: 0.72rem; color: var(--text-muted);">Grade 7 &bull; Enrolled 5 mo</p>
+                      </div>
+                    </div>
+                    <div class="active-student-bars">
+                      <div class="mini-bar-row">
+                        <div class="mini-bar-label"><span>Mathematics</span><strong>55%</strong></div>
+                        <div class="mini-bar-track"><div class="mini-bar-fill" style="width: 55%;"></div></div>
+                      </div>
+                      <div class="mini-bar-row">
+                        <div class="mini-bar-label"><span>Science</span><strong>72%</strong></div>
+                        <div class="mini-bar-track"><div class="mini-bar-fill" style="width: 72%;"></div></div>
+                      </div>
+                      <div class="mini-bar-row">
+                        <div class="mini-bar-label"><span>English Grammar</span><strong>80%</strong></div>
+                        <div class="mini-bar-track"><div class="mini-bar-fill" style="width: 80%;"></div></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="active-student-foot">
+                    <span>Focus: Algebra</span>
+                    <a href="student-profile.html?id=SAV-2024-042" style="color: var(--primary-dark);">History &gt;</a>
+                  </div>
+                </div>
+
+                <!-- Sneha Gupta -->
+                <div class="active-student-card">
+                  <div>
+                    <div class="active-student-head">
+                      <div class="watch-avatar" style="background-color: #D2EFE2; color: #064B38;">SG</div>
+                      <div>
+                        <h4 style="font-size: 0.92rem; font-weight: 700; color: var(--text-main);">Sneha Gupta</h4>
+                        <p style="font-size: 0.72rem; color: var(--text-muted);">Grade 6 &bull; Enrolled 8 mo</p>
+                      </div>
+                    </div>
+                    <div class="active-student-bars">
+                      <div class="mini-bar-row">
+                        <div class="mini-bar-label"><span>English Literature</span><strong>75%</strong></div>
+                        <div class="mini-bar-track"><div class="mini-bar-fill" style="width: 75%;"></div></div>
+                      </div>
+                      <div class="mini-bar-row">
+                        <div class="mini-bar-label"><span>Social Studies</span><strong>68%</strong></div>
+                        <div class="mini-bar-track"><div class="mini-bar-fill" style="width: 68%;"></div></div>
+                      </div>
+                      <div class="mini-bar-row">
+                        <div class="mini-bar-label"><span>Mathematics</span><strong>62%</strong></div>
+                        <div class="mini-bar-track"><div class="mini-bar-fill" style="width: 62%;"></div></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="active-student-foot">
+                    <span>Focus: Civics</span>
+                    <a href="student-profile.html?id=SAV-2024-031" style="color: var(--primary-dark);">History &gt;</a>
+                  </div>
+                </div>
+
+                <!-- Pooja Kumari -->
+                <div class="active-student-card">
+                  <div>
+                    <div class="active-student-head">
+                      <div class="watch-avatar" style="background-color: #D2EFE2; color: #064B38;">PK</div>
+                      <div>
+                        <h4 style="font-size: 0.92rem; font-weight: 700; color: var(--text-main);">Pooja Kumari</h4>
+                        <p style="font-size: 0.72rem; color: var(--text-muted);">Grade 5 &bull; Enrolled 1 yr</p>
+                      </div>
+                    </div>
+                    <div class="active-student-bars">
+                      <div class="mini-bar-row">
+                        <div class="mini-bar-label"><span>Mathematics</span><strong>82%</strong></div>
+                        <div class="mini-bar-track"><div class="mini-bar-fill" style="width: 82%;"></div></div>
+                      </div>
+                      <div class="mini-bar-row">
+                        <div class="mini-bar-label"><span>Hindi Sahitya</span><strong>90%</strong></div>
+                        <div class="mini-bar-track"><div class="mini-bar-fill" style="width: 90%;"></div></div>
+                      </div>
+                      <div class="mini-bar-row">
+                        <div class="mini-bar-label"><span>Environmental Sci.</span><strong>86%</strong></div>
+                        <div class="mini-bar-track"><div class="mini-bar-fill" style="width: 86%;"></div></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="active-student-foot">
+                    <span style="color: var(--secondary-green);"><i class="fa-solid fa-star"></i> High Performer</span>
+                    <a href="student-profile.html?id=SAV-2024-019" style="color: var(--primary-dark);">History &gt;</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Homework Due Dates & Savera Notice -->
+          <div style="display: flex; flex-direction: column; gap: 24px;">
+            <!-- Homework Due Dates -->
+            <div class="dashboard-card">
+              <div class="card-title-row">
+                <div class="card-title-group">
+                  <div style="display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-calendar-xmark" style="color: var(--primary-dark);"></i>
+                    <h3 style="font-size: 1.05rem; color: var(--primary-dark);">Homework Due Dates</h3>
+                  </div>
+                </div>
+              </div>
+
+              <div class="homework-due-list" id="volunteer-homework-list">
+                <!-- Homework items rendered via JS or static initial -->
+              </div>
+            </div>
+
+            <!-- Savera Centre Notice -->
+            <div class="notice-card">
+              <div class="notice-title">
+                <i class="fa-solid fa-bullhorn"></i> Savera Centre Notice
+              </div>
+              <p class="notice-body">
+                Saturday Volunteer Circle meeting is scheduled for <strong>4:00 PM</strong> in the OA L01. We will review midterm milestones and student pair mentoring.
+              </p>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal: Attendance Sheet -->
+  <div class="modal-backdrop" id="modal-attendance-sheet">
+    <div class="modal-container" style="max-width: 600px;">
+      <div class="modal-header">
+        <h3 class="modal-title">Volunteer Attendance Log Sheet</h3>
+        <button class="modal-close" id="btn-close-attendance">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 14px;">
+          Today: Thursday, Oct 24, 2024 &bull; Room B Shift. Click to toggle student attendance.
+        </p>
+        <div style="display: flex; flex-direction: column; gap: 10px;" id="attendance-students-list">
+          <!-- Injected via JS -->
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" id="btn-cancel-attendance">Cancel</button>
+        <button type="button" class="btn btn-primary" id="btn-save-attendance-sheet">Save Attendance Sheet</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Syllabus Map Preview -->
+  <div class="modal-backdrop" id="modal-syllabus-map">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3 class="modal-title" id="syllabus-modal-title">Mathematics Syllabus Map</h3>
+        <button class="modal-close" id="btn-close-syllabus">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div style="font-size: 0.86rem; line-height: 1.6;" id="syllabus-modal-content">
+          <p><strong>Grade 7 Mathematics Milestone Roadmap:</strong></p>
+          <ul style="margin: 10px 0 0 20px;">
+            <li><span style="color: var(--secondary-green);">✓ Done:</span> Integers and Operations (Chapters 1–2)</li>
+            <li><span style="color: var(--secondary-green);">✓ Done:</span> Fractions and Decimals (Chapter 3)</li>
+            <li><span style="color: var(--primary-dark); font-weight: 700;">▶ In Progress:</span> Chapter 4: Linear Equations in One Variable (Ex 4.1 Transposition Method)</li>
+            <li><span style="color: var(--text-muted);">Upcoming:</span> Lines and Angles (Chapter 5)</li>
+            <li><span style="color: var(--text-muted);">Upcoming:</span> Triangles and Its Properties (Chapter 6)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" id="btn-ok-syllabus">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="js/api.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/volunteer.js"></script>
+</body>
+</html>
