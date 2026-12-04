@@ -1,0 +1,74 @@
+[
+  {
+    "id": "MENT-001",
+    "name": "Priya Sharma",
+    "initials": "PS",
+    "subject": "Mathematics",
+    "college": "B.Tech 3rd Year",
+    "hoursLogged": 42,
+    "sessionsCompleted": 24,
+    "totalSessionsTarget": 24,
+    "attendanceRate": 100,
+    "activeLearnersCount": 6
+  },
+  {
+    "id": "MENT-002",
+    "name": "Aman Verma",
+    "initials": "AV",
+    "subject": "Physics",
+    "college": "B.Sc 2nd Year",
+    "hoursLogged": 38,
+    "sessionsCompleted": 22,
+    "totalSessionsTarget": 22,
+    "attendanceRate": 100,
+    "activeLearnersCount": 5
+  },
+  {
+    "id": "MENT-003",
+    "name": "Sneha Rao",
+    "initials": "SR",
+    "subject": "Basic English",
+    "college": "English Dept.",
+    "hoursLogged": 36,
+    "sessionsCompleted": 20,
+    "totalSessionsTarget": 20,
+    "attendanceRate": 100,
+    "activeLearnersCount": 5
+  },
+  {
+    "id": "MENT-004",
+    "name": "Vikram Joshi",
+    "initials": "VJ",
+    "subject": "Physics & STEM",
+    "college": "M.Sc Physics",
+    "hoursLogged": 34,
+    "sessionsCompleted": 18,
+    "totalSessionsTarget": 18,
+    "attendanceRate": 98,
+    "activeLearnersCount": 4
+  },
+  {
+    "id": "MENT-005",
+    "name": "Arjun Nair",
+    "initials": "AN",
+    "subject": "Chemistry & Board Prep",
+    "college": "B.Tech Chem Engg",
+    "hoursLogged": 30,
+    "sessionsCompleted": 16,
+    "totalSessionsTarget": 16,
+    "attendanceRate": 96,
+    "activeLearnersCount": 4
+  },
+  {
+    "id": "MENT-006",
+    "name": "Meera Sen",
+    "initials": "MS",
+    "subject": "Primary Education",
+    "college": "B.Ed Final Yr",
+    "hoursLogged": 32,
+    "sessionsCompleted": 17,
+    "totalSessionsTarget": 17,
+    "attendanceRate": 100,
+    "activeLearnersCount": 4
+  }
+]
